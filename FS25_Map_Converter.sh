@@ -14,10 +14,10 @@ GE_EXE=$(python3 -c "
 import os, glob
 cands = []
 for base in [os.path.expanduser('~/Games/Heroic/Prefixes'), os.path.expanduser('~/.local/share/Steam/steamapps/compatdata'), os.path.expanduser('~/.wine')]:
-    cands.extend(glob.glob(os.path.join(base, '**', 'GIANTS_Editor*', 'editor.exe'), recursive=True))
+    cands.extend(glob.glob(os.path.join(base, '*', 'drive_c', 'Program Files*', 'GIANTS Software', 'GIANTS_Editor*', 'editor.exe')))
 best = ''
 for exe in cands:
-    pfx = exe.split('/drive_c/')[0]
+    pfx = exe.split('/drive_c/')[0][0]
     xmls = glob.glob(os.path.join(pfx, 'drive_c/users/*/AppData/Local/GIANTS Editor*/editor.xml'))
     for x in xmls:
         t = open(x, errors='ignore').read()

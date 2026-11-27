@@ -15,7 +15,7 @@ A Linux Bash/Python automation tool for **Farming Simulator 25 (FS25)** that upg
   * Unpacks `densityMap_fruits.gdm` using `grleConverter.exe`.
   * Recalculates bit-shifts using Python (`Pillow` + `numpy`).
   * Updates `map.i3d` channel settings (`numChannels`, `numTypeIndexChannels`, and `compressionChannels` incremented by `+1`).
-  * Recompiles the updated `.gdm` headlessly via **GIANTS Editor 10** (`-script autosave.lua`) through Wine/Proton.
+  * Recompiles the updated `.gdm` via **GIANTS Editor 10** (auto-saved via `xdotool`, or manually via `Ctrl+S`) through Wine/Proton.
 * **HeightType XML Fix (up to 255 Slots):** Automatically adjusts `numChannels` inside map XML files (`densityMapHeightTypes`) whenever the map's `.i3d` already supports higher channel counts—without needing to launch the editor.
 * **Savegame & ModHub Update Protection:**
   * Preserves the exact `.zip` filename so existing savegames continue to load seamlessly.
@@ -86,7 +86,7 @@ Ein Linux-Bash/Python-Automatisierungstool für den **Landwirtschafts-Simulator 
   * Entpackt `densityMap_fruits.gdm` mithilfe der `grleConverter.exe`.
   * Berechnet die Bit-Shifts per Python (`Pillow` + `numpy`) neu.
   * Passt die Kanal-Einstellungen in der `map.i3d` an (`numChannels`, `numTypeIndexChannels` und `compressionChannels` jeweils um `+1`).
-  * Kompiliert die neue `.gdm`-Datei im Headless-Modus über den **GIANTS Editor 10** (`-script autosave.lua`) via Wine/Proton.
+  * Kompiliert die neue `.gdm`-Datei über den **GIANTS Editor 10** (automatisches Speichern per `xdotool`, oder manuell per `Strg+S`) via Wine/Proton.
 * **HeightType-XML-Fix (bis 255 Slots):** Korrigiert automatisch `numChannels` in den Karten-XMLs (`densityMapHeightTypes`), sofern die `.i3d` der Karte bereits mehr Kanäle unterstützt – ganz ohne Start des Editors.
 * **Savegame- & ModHub-Schutz:**
   * Behält den exakten `.zip`-Dateinamen bei, damit bestehende Spielstände problemlos weiter geladen werden können.

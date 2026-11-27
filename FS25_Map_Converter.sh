@@ -312,7 +312,7 @@ old = f'densityMapId=\"$FILE_ID\" numChannels=\"$CUR_CH\" numTypeIndexChannels=\
 new = f'densityMapId=\"$FILE_ID\" numChannels=\"$NEW_CH\" numTypeIndexChannels=\"$NEW_TYPE\" compressionChannels=\"$NEW_COMP\"'
 assert old in txt
 with open('$I3D_PATH', 'w', encoding='utf-8') as f:
-    f.write(txt.replace(old, new, 1).replace("$GDM_REL", "${GDM_REL%.gdm}.png", 1))
+    f.write(txt.replace(old, new, 1).replace('$GDM_REL', '${GDM_REL%.gdm}.png', 1))
 " || return 1
         rm -f "$GDM_PATH"
 

@@ -32,6 +32,10 @@ if [ -n "$GE_EXE" ]; then
     GE_PREFIX="${GE_EXE%%/drive_c/*}"
 fi
 
+if ! command -v xdotool >/dev/null 2>&1; then
+    echo "Note: 'xdotool' is not installed. For hands-free auto-save install 'xdotool', otherwise press Ctrl+S in GIANTS Editor once the map is loaded."
+fi
+
 if [ ! -f "$GRLE_CONV" ]; then
     echo "ERROR: grleConverter.exe not found in $SCRIPT_DIR!"
     echo "Please download it from GIANTS Developer Network (GDN) and place it next to this script."

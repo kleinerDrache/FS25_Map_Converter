@@ -19,7 +19,7 @@ A Linux Bash/Python automation tool for **Farming Simulator 25 (FS25)** that upg
 * **HeightType XML Fix (up to 255 Slots):** Automatically adjusts `numChannels` inside map XML files (`densityMapHeightTypes`) whenever the map's `.i3d` already supports higher channel counts—without needing to launch the editor.
 * **Savegame & ModHub Update Protection:**
   * Preserves the exact `.zip` filename so existing savegames continue to load seamlessly.
-  * Sets `<version>` in `modDesc.xml` to `99.x.x.x` *(Note: Do **not** click Update in the in-game ModHub, or it will overwrite the expanded map with the original!)* to prevent the in-game ModHub from accidentally overwriting your converted map.
+  * Sets `<version>` in `modDesc.xml` to `99.x.x.x` *(Note: Do **not** click Update for official ModHub maps in the in-game ModHub, or it will overwrite the expanded map with the original!)* to prevent the in-game ModHub from accidentally overwriting your converted map.
   * Appends `[ExpandedSlots]` to the map title in `modDesc.xml` for clear identification in-game.
 * **Auto-Detection & RAM-Disk Cleanup:** Automatically locates Wine/Proton environments (System Wine, Heroic, Steam Proton) and GIANTS Editor 10. Processes files in `/dev/shm` (RAM disk) for speed and automatically cleans up temporary files and editor shader caches afterward.
 
@@ -90,7 +90,7 @@ Ein Linux-Bash/Python-Automatisierungstool für den **Landwirtschafts-Simulator 
 * **HeightType-XML-Fix (bis 255 Slots):** Korrigiert automatisch `numChannels` in den Karten-XMLs (`densityMapHeightTypes`), sofern die `.i3d` der Karte bereits mehr Kanäle unterstützt – ganz ohne Start des Editors.
 * **Savegame- & ModHub-Schutz:**
   * Behält den exakten `.zip`-Dateinamen bei, damit bestehende Spielstände problemlos weiter geladen werden können.
-  * Setzt `<version>` in der `modDesc.xml` auf `99.x.x.x` *(Hinweis: Im Ingame-ModHub **nicht** auf Aktualisieren klicken, sonst wird die erweiterte Karte wieder überschrieben!)*, damit der Ingame-ModHub die angepasste Karte nicht versehentlich überschreibt.
+  * Setzt `<version>` in der `modDesc.xml` auf `99.x.x.x` *(Hinweis: Bei offiziellen ModHub-Karten im Ingame-ModHub **nicht** auf Aktualisieren klicken, sonst wird die erweiterte Karte wieder überschrieben!)*, damit der Ingame-ModHub die angepasste Karte nicht versehentlich überschreibt.
   * Hängt `[ExpandedSlots]` an den Kartentitel in der `modDesc.xml` an, um die konvertierte Version im Spiel sofort zu erkennen.
 * **Auto-Detection & Cleanup:** Erkennt Wine/Proton-Umgebungen (System-Wine, Heroic, Steam Proton) sowie den GIANTS Editor 10 automatisch. Arbeitet extrem schnell im Arbeitsspeicher (`/dev/shm`) und räumt temporäre Dateien sowie Editor-Shader-Caches selbstständig wieder auf.
 

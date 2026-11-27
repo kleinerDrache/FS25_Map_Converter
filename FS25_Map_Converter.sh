@@ -4,14 +4,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
 GRLE_CONV="$SCRIPT_DIR/grleConverter.exe"
 
 # --- AUTO-DETECT WINE / PROTON ---
-if command -v wine >/dev/null 2>&1; then
+PROTON_WINE=$(find "$HOME/.local/share/Steam/compatibilitytools.d" "$HOME/.config/heroic/tools" "$HOME/.local/share/Steam/steamapps/common" -path "*Proton*" -name "wine" -type f 2>/dev/null | sort -V | tail -n 1)
+if [ -z "$PROTON_WINE" ] && command -v wine >/dev/null 2>&1; then
     PROTON_WINE="$(command -v wine)"
-else
-    PROTON_WINE=$(find "$HOME/.config/heroic/tools" "$HOME/.local/share/Steam" -name "wine" -type f 2>/dev/null | head -n 1)
 fi
 
 # --- AUTO-DETECT GIANTS EDITOR & PREFIX ---
-GE_EXE=$(find "$HOME/Games/Heroic/Prefixes" "$HOME/.wine" "$HOME/.local/share/Steam/steamapps/compatdata" -name "editor.exe" -path "*GIANTS_Editor*" 2>/dev/null | head -n 1)
+GE_EXE=$(find "$HOME/Games/Heroic/Prefixes" "$HOME/.local/share/Steam/steamapps/compatdata" "$HOME/.wine" -name "editor.exe" -path "*GIANTS_Editor*" 2>/dev/null | head -n 1)
 if [ -n "$GE_EXE" ]; then
     GE_PREFIX="${GE_EXE%%/drive_c/*}"
 fi

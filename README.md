@@ -63,6 +63,16 @@ Run the script without arguments to process maps in the same folder, or pass a s
 * **Multiplayer:** Because the map files (`modDesc.xml`, `map.i3d`, `.gdm`) are modified, all players in a multiplayer session must use the exact same converted `.zip` file.
 * **Backups:** Unless `--no-backup` is passed, the script creates backups before modifying your map archives. Keep them in a safe place if you ever want to revert to the original ModHub version.
 
+### Bug Reports & Support
+
+Found a bug, a map that fails to convert, or an edge case with a specific Wine/Proton setup?
+* Open an issue directly on **[GitHub Issues](https://github.com)**.
+* When reporting a problem, please include the **map name** (and download source if possible), your **Linux distribution**, **Wine/Proton setup**, and the **terminal output**.
+
+### License
+
+This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
+
 ---
 
 ## Deutsch
@@ -123,3 +133,13 @@ Starte es ohne Parameter (verarbeitet alle Karten im gleichen Ordner) oder gib d
 
 * **Multiplayer:** Da die Kartendateien (`modDesc.xml`, `map.i3d`, `.gdm`) verändert werden, müssen im Multiplayer alle Mitspieler exakt dieselbe konvertierte `.zip`-Datei verwenden.
 * **Backups:** Sofern `--no-backup` nicht angegeben wird, legt das Skript vor der Bearbeitung Backups der Original-Archive an. Bewahre diese auf, falls du später zur unveränderten ModHub-Version zurückkehren möchtest.
+
+### Fehler melden & Support
+
+Du hast einen Bug gefunden, eine Karte lässt sich nicht konvertieren oder es gibt ein Problem mit deinem Wine/Proton-Setup?
+* Erstelle einfach ein Ticket unter **[GitHub Issues](https://github.com)**.
+* Bitte gib dabei nach Möglichkeit den **Namen der Karte** (und die Download-Quelle), deine **Linux-Distribution**, dein **Wine/Proton-Setup** sowie die **Terminal-Ausgabe** an.
+
+### Lizenz
+
+Dieses Projekt steht unter der **MIT-Lizenz** – Details findest du in der Datei [LICENSE](LICENSE).

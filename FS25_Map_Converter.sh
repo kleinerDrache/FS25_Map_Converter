@@ -10,7 +10,24 @@ if [ -z "$PROTON_WINE" ] && command -v wine >/dev/null 2>&1; then
 fi
 
 # --- AUTO-DETECT GIANTS EDITOR & PREFIX ---
-GE_EXE=$(find "$HOME/Games/Heroic/Prefixes" "$HOME/.local/share/Steam/steamapps/compatdata" "$HOME/.wine" -name "editor.exe" -path "*GIANTS_Editor*" 2>/dev/null | head -n 1)
+GE_EXE=$(python3 -c "
+import os, glob
+cands = []
+for base in [os.path.expanduser('~/Games/Heroic/Prefixes'), os.path.expanduser('~/.local/share/Steam/steamapps/compatdata'), os.path.expanduser('~/.wine')]:
+    cands.extend(glob.glob(os.path.join(base, '**', 'GIANTS_Editor*', 'editor.exe'), recursive=True))
+best = ''
+for exe in cands:
+    pfx = exe.split('/drive_c/')[0]
+    xmls = glob.glob(os.path.join(pfx, 'drive_c/users/*/AppData/Local/GIANTS Editor*/editor.xml'))
+    for x in xmls:
+        t = open(x, errors='ignore').read()
+        if '<gameinstallationpath>Z:' in t or '<gameinstallationpath>C:' in t:
+            best = exe
+            break
+    if best:
+        break
+print(best if best else (cands[0] if cands else ''))
+")
 if [ -n "$GE_EXE" ]; then
     GE_PREFIX="${GE_EXE%%/drive_c/*}"
 fi

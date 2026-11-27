@@ -366,7 +366,7 @@ if gpath:
         done
 
         [ ! -f "$GDM_PATH" ] && return 1
-        sed -i "s/${GDM_REL%.gdm}.png/$GDM_REL/g" "$I3D_PATH"
+        sed -i "s|${GDM_REL%.gdm}.png|$GDM_REL|g" "$I3D_PATH"
         rm -f "$PNG_PATH"
     else
         draw_bar 85 "Fixed HeightTypes XML to 255 slots (no Editor needed)..."

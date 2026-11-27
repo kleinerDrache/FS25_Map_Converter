@@ -318,6 +318,22 @@ with open('$I3D_PATH', 'w', encoding='utf-8') as f:
 
         printf "saveI3D()\nexit()\n" > "$WORK_DIR/autosave.lua"
 
+        # Ensure FS25 game installation path is set in editor.xml
+        python3 -c "
+import os, glob, re
+game_dirs = [
+    os.path.expanduser('~/.local/share/Steam/steamapps/common/Farming Simulator 25'),
+    os.path.expanduser('~/Games/Heroic/Farming Simulator 25'),
+    os.path.expanduser('~/Games/FarmingSimulator25')
+]
+gpath = next((d for d in game_dirs if os.path.isdir(d)), '')
+if gpath:
+    zpath = 'Z:' + gpath.rstrip('/') + '/'
+    for x in glob.glob(os.path.join('', 'drive_c/users/*/AppData/Local/GIANTS Editor*/editor.xml')):
+        t = open(x, encoding='utf-8', errors='ignore').read()
+        if '<gameinstallationpath></gameinstallationpath>' in t:
+            open(x, 'w', encoding='utf-8').write(t.replace('<gameinstallationpath></gameinstallationpath>', f'<gameinstallationpath>{zpath}</gameinstallationpath>'))
+"
         draw_bar 58 "Running GIANTS Editor (Headless Save)..."
         WINEPREFIX="$GE_PREFIX" "$PROTON_WINE" "$GE_EXE" "Z:$I3D_PATH" -script "Z:$WORK_DIR/autosave.lua" >/dev/null 2>&1 &
         GE_PID=$!

@@ -17,7 +17,7 @@ for base in [os.path.expanduser('~/Games/Heroic/Prefixes'), os.path.expanduser('
     cands.extend(glob.glob(os.path.join(base, '*', 'drive_c', 'Program Files*', 'GIANTS Software', 'GIANTS_Editor*', 'editor.exe')))
 best = ''
 for exe in cands:
-    pfx = exe.split('/drive_c/').pop(0)[0][0][0]
+    pfx = exe.split('/drive_c/').pop(0).pop(0)[0][0][0]
     xmls = glob.glob(os.path.join(pfx, 'drive_c/users/*/AppData/Local/GIANTS Editor*/editor.xml'))
     for x in xmls:
         t = open(x, errors='ignore').read()
@@ -328,7 +328,7 @@ game_dirs = [
 ]
 gpath = next((d for d in game_dirs if os.path.isdir(d)), '')
 if gpath:
-    zpath = 'Z:' + gpath.rstrip('/').replace('/', '\\') + '\\'
+    zpath = 'Z:' + gpath.rstrip('/').replace('/', chr(92)) + chr(92)
     for x in glob.glob(os.path.join('', 'drive_c/users/*/AppData/Local/GIANTS Editor*/editor.xml')):
         t = open(x, encoding='utf-8', errors='ignore').read()
         if '<gameinstallationpath></gameinstallationpath>' in t:
